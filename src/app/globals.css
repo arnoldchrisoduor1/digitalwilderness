@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ecfdf5;
+  --foreground: #064e3b;
+  --primary: #059669;
+  --primary-strong: #047857;
+  --on-primary: #000000;
+  --header-h: 4.5rem;
+  --secondary: #10b981;
+  --muted-foreground: #475569;
+  --border: #a7f3d0;
+  --ring: #059669;
+  --strip: #064e3b;
+  --strip-foreground: #ecfdf5;
+  color-scheme: light;
+}
+
+/* Dark: deep green. Background matches the venom goo colour in symbiote.ts */
+.dark {
+  --background: #03140e;
+  --foreground: #d1fae5;
+  --primary: #34d399;
+  --primary-strong: #6ee7b7;
+  --on-primary: #022c22;
+  --secondary: #10b981;
+  --muted-foreground: #9cc2b1;
+  --border: #134e3a;
+  --ring: #6ee7b7;
+  --strip: #0a2e22;
+  --strip-foreground: #d1fae5;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-on-primary: var(--on-primary);
+  --color-secondary: var(--secondary);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-strip: var(--strip);
+  --color-strip-foreground: var(--strip-foreground);
+  --font-sans: var(--font-raleway);
+  --font-serif: var(--font-lora);
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes drift {
+    from {
+      transform: translateY(-50%) translateX(0);
+    }
+    to {
+      transform: translateY(calc(-50% + 12px)) translateX(-12px);
+    }
+  }
+}
+
+/* One letter swells then settles; the rest of the cycle is the pause.
+   Top-level so Tailwind always emits it (see GrowLetters). */
+@keyframes letter-pop {
+  0%,
+  18%,
+  100% {
+    transform: scale(1);
+  }
+  8% {
+    transform: scale(1.45);
+  }
+}
+
+/* Whole ring group turns once; direction is flipped per ring with animation-direction. */
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --header-h: 6.875rem;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
