@@ -39,7 +39,7 @@ export interface TendrilOptions {
 const STEP = 8;
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
-const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+const easeOut = (t: number) => 1 - Math.pow(1 - t, 2);
 const easeInOut = (t: number) =>
   t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
@@ -114,7 +114,7 @@ function mainStrand(
   }
 
   const delay = rng() * 0.1;
-  return finish(pts, rng, baseW, delay, 0.28 + rng() * 0.1, 0.55 + rng() * 0.1, 0.3 + rng() * 0.05);
+  return finish(pts, rng, baseW, delay, 0.4 + rng() * 0.1, 0.55 + rng() * 0.1, 0.34 + rng() * 0.05);
 }
 
 /** A branch: random walk leaving a parent at an angle. */
@@ -136,8 +136,8 @@ function branchStrand(
   let drift = 0;
   for (let i = 0; i < n; i++) {
     pts.push({ x, y });
-    drift += (rng() - 0.5) * 0.18;
-    drift *= 0.9;
+    drift += (rng() - 0.5) * 0.09;
+    drift *= 0.85;
     angle += drift;
     x += Math.cos(angle) * STEP;
     y += Math.sin(angle) * STEP;
@@ -158,7 +158,7 @@ function build(o: TendrilOptions, rng: () => number): Strand[] {
   const strands: Strand[] = [];
   const D = Math.hypot(o.to.x - o.from.x, o.to.y - o.from.y) || 1;
   const mains = o.mains ?? 6;
-  const baseW = o.size * 0.024;
+  const baseW = o.size * 0.011;
 
   for (let i = 0; i < mains; i++) {
     const sa = rng() * Math.PI * 2;
@@ -171,7 +171,7 @@ function build(o: TendrilOptions, rng: () => number): Strand[] {
     // apart and the goo filter does not fuse them into one sheet.
     const spread = mains === 1 ? 0 : i / (mains - 1) - 0.5;
     const bow = D * (spread * 0.7 + (rng() - 0.5) * 0.06);
-    const main = mainStrand(rng, a, b, bow, D * 0.04, baseW * (0.85 + rng() * 0.4));
+    const main = mainStrand(rng, a, b, bow, D * 0.025, baseW * (0.85 + rng() * 0.3));
     strands.push(main);
 
     const count = rng() < 0.5 ? 1 : 2;
@@ -210,7 +210,7 @@ function drawStrand(ctx: CanvasRenderingContext2D, s: Strand, p: number) {
     const tip = Math.pow(clamp01((s1 - d) / tipLen), 0.6);
     // Root stays fat while attached; once pulled loose the tail tapers off
     const tail = Math.pow(clamp01((d - s0) / tailLen + (1 - clamp01(s0 / tailLen))), 0.6);
-    const lump = 1 + 0.18 * Math.sin(d * s.lumpFreq + s.lumpPhase);
+    const lump = 1 + 0.08 * Math.sin(d * s.lumpFreq + s.lumpPhase);
     const hw = (s.baseW * tip * tail * lump) / 2;
 
     const a = s.pts[Math.max(0, i - 1)];
@@ -230,10 +230,18 @@ function drawStrand(ctx: CanvasRenderingContext2D, s: Strand, p: number) {
   }
   if (lx.length < 2) return;
 
+  // Outline as one closed loop (left edge out, right edge back), drawn with
+  // midpoint quadratic curves so the polyline corners disappear.
+  const xs = lx.concat(rx.slice().reverse());
+  const ys = ly.concat(ry.slice().reverse());
+  const m = xs.length;
+
   ctx.beginPath();
-  ctx.moveTo(lx[0], ly[0]);
-  for (let i = 1; i < lx.length; i++) ctx.lineTo(lx[i], ly[i]);
-  for (let i = rx.length - 1; i >= 0; i--) ctx.lineTo(rx[i], ry[i]);
+  ctx.moveTo((xs[m - 1] + xs[0]) / 2, (ys[m - 1] + ys[0]) / 2);
+  for (let i = 0; i < m; i++) {
+    const j = (i + 1) % m;
+    ctx.quadraticCurveTo(xs[i], ys[i], (xs[i] + xs[j]) / 2, (ys[i] + ys[j]) / 2);
+  }
   ctx.closePath();
   ctx.fill();
 }

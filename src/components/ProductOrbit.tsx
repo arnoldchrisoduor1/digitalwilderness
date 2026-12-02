@@ -121,7 +121,7 @@ export default function ProductOrbit() {
       busy.current = true;
       const from = POS[indexRef.current];
       const to = POS[next];
-      const spring = { type: "spring" as const, stiffness: 34, damping: 12 };
+      const spring = { type: "spring" as const, stiffness: 34, damping: 14 };
 
       try {
         // Park the drips inside the current bubble
@@ -158,7 +158,7 @@ export default function ProductOrbit() {
           await animate(
             "[data-main]",
             { scale: 1 },
-            { type: "spring", stiffness: 140, damping: 8 }
+            { type: "spring", stiffness: 90, damping: 14 }
           );
         })();
 
@@ -246,12 +246,22 @@ export default function ProductOrbit() {
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-10"
-            style={{ filter: "url(#goo)" }}
           >
-            <canvas
-              ref={canvasRef}
-              className="absolute inset-0 h-full w-full"
-            />
+            {/* Tendrils: own light filter, heavy goo would erase thin strands */}
+            <div
+              className="absolute inset-0"
+              style={{ filter: "url(#goo-fine)" }}
+            >
+              <canvas
+                ref={canvasRef}
+                className="absolute inset-0 h-full w-full"
+              />
+            </div>
+            {/* Body + drips: heavy goo merges blobs */}
+            <div
+              className="absolute inset-0"
+              style={{ filter: "url(#goo)" }}
+            >
             <div
               data-main
               className="absolute rounded-full bg-foreground"
@@ -265,6 +275,7 @@ export default function ProductOrbit() {
                 style={blobStyle(size, POS[0])}
               />
             ))}
+            </div>
           </div>
         )}
 

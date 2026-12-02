@@ -88,6 +88,40 @@
   }
 }
 
+/* Testimonial autoplay progress bar. */
+@keyframes dw-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Footer ticker: the track holds two identical copies, so -50% loops seamlessly. */
+@keyframes dw-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Terminal cursor. */
+@keyframes dw-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Slow scanline sweeping down a panel. */
+@keyframes dw-scan {
+  from {
+    transform: translateY(-120%);
+  }
+  to {
+    transform: translateY(1200%);
+  }
+}
+
 @media (min-width: 64rem) {
   :root {
     --header-h: 6.875rem;
