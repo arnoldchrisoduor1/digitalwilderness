@@ -151,7 +151,7 @@ export default function Services() {
             viewport={viewport}
           >
             <p className="mb-6 flex items-center gap-4 text-sm font-semibold tracking-[0.18em] text-primary-strong uppercase">
-              <span aria-hidden="true" className="h-px w-10 bg-primary" />
+              <span aria-hidden="true" className="h-px w-10 bg-accent" />
               What we do
             </p>
 
@@ -214,6 +214,14 @@ export default function Services() {
                       className="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 bg-border/30 transition-transform duration-300 group-hover:scale-x-100 motion-reduce:transition-none"
                     />
 
+                    {/* tangerine tick on hover or when open */}
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute top-7 left-0 h-6 w-0.5 origin-top bg-accent transition-transform duration-300 group-hover:scale-y-100 motion-reduce:transition-none ${
+                        open ? "scale-y-100" : "scale-y-0"
+                      }`}
+                    />
+
                     <button
                       type="button"
                       id={buttonId}
@@ -222,7 +230,7 @@ export default function Services() {
                       onClick={() => setOpenIndex(open ? null : i)}
                       className={`grid w-full cursor-pointer grid-cols-[2rem_1fr_auto] items-start gap-4 px-2 py-7 text-left sm:grid-cols-[3rem_1fr_auto] sm:gap-6 sm:px-4 ${focusRing}`}
                     >
-                      <span className="pt-2 font-mono text-xs tracking-widest text-muted-foreground transition-colors duration-300 group-hover:text-primary-strong">
+                      <span className="pt-2 font-mono text-xs tracking-widest text-muted-foreground transition-colors duration-300 group-hover:text-accent">
                         {String(i + 1).padStart(2, "0")}
                       </span>
 
@@ -231,9 +239,7 @@ export default function Services() {
                           <Icon
                             aria-hidden="true"
                             strokeWidth={1.75}
-                            className={`h-5 w-5 shrink-0 transition-colors duration-300 ${
-                              open ? "text-primary-strong" : "text-primary"
-                            }`}
+                            className="h-5 w-5 shrink-0 text-accent"
                           />
                           <span
                             className={`font-serif text-2xl leading-tight font-semibold transition-transform duration-300 group-hover:translate-x-1 sm:text-3xl motion-reduce:transition-none ${
@@ -288,7 +294,7 @@ export default function Services() {
                                     <Check
                                       aria-hidden="true"
                                       strokeWidth={2.5}
-                                      className="h-3.5 w-3.5 text-primary-strong"
+                                      className="h-3.5 w-3.5 text-accent"
                                     />
                                     {item}
                                   </li>

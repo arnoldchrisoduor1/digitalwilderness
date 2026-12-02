@@ -38,18 +38,21 @@ const blobVariants: Variants = {
 };
 
 type ButtonProps = {
-  href: string;
+  /** Omit `href` to render a real <button> that runs `onClick` (retry, reload). */
+  href?: string;
+  onClick?: () => void;
   variant?: "primary" | "secondary";
   arrow?: boolean;
   className?: string;
   children: ReactNode;
 } & Omit<
   AnchorHTMLAttributes<HTMLAnchorElement>,
-  "href" | "className" | "children"
+  "href" | "className" | "children" | "onClick"
 >;
 
 export default function Button({
   href,
+  onClick,
   variant = "primary",
   arrow = false,
   className = "",
@@ -70,7 +73,7 @@ export default function Button({
     className: `relative isolate inline-flex min-h-11 cursor-pointer items-center justify-center gap-2.5 rounded-2xl px-6 py-3 text-base font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${base} ${tone} ${className}`,
     onPointerEnter: () => setActive(true),
     onPointerLeave: () => setActive(false),
-    onFocus: (e: FocusEvent<HTMLAnchorElement>) => {
+    onFocus: (e: FocusEvent<HTMLElement>) => {
       if (e.currentTarget.matches(":focus-visible")) setActive(true);
     },
     onBlur: () => setActive(false),
@@ -129,12 +132,28 @@ export default function Button({
     </>
   );
 
+  if (href === undefined) {
+    return (
+      <button
+        type="button"
+        onClick={onClick}
+        className={shared.className}
+        onPointerEnter={shared.onPointerEnter}
+        onPointerLeave={shared.onPointerLeave}
+        onFocus={shared.onFocus}
+        onBlur={shared.onBlur}
+      >
+        {content}
+      </button>
+    );
+  }
+
   return href.startsWith("/") ? (
-    <Link href={href} {...shared}>
+    <Link href={href} onClick={onClick} {...shared}>
       {content}
     </Link>
   ) : (
-    <a href={href} {...shared}>
+    <a href={href} onClick={onClick} {...shared}>
       {content}
     </a>
   );

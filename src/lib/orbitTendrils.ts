@@ -158,7 +158,7 @@ function build(o: TendrilOptions, rng: () => number): Strand[] {
   const strands: Strand[] = [];
   const D = Math.hypot(o.to.x - o.from.x, o.to.y - o.from.y) || 1;
   const mains = o.mains ?? 6;
-  const baseW = o.size * 0.011;
+  const baseW = o.size * 0.018;
 
   for (let i = 0; i < mains; i++) {
     const sa = rng() * Math.PI * 2;
@@ -210,7 +210,7 @@ function drawStrand(ctx: CanvasRenderingContext2D, s: Strand, p: number) {
     const tip = Math.pow(clamp01((s1 - d) / tipLen), 0.6);
     // Root stays fat while attached; once pulled loose the tail tapers off
     const tail = Math.pow(clamp01((d - s0) / tailLen + (1 - clamp01(s0 / tailLen))), 0.6);
-    const lump = 1 + 0.08 * Math.sin(d * s.lumpFreq + s.lumpPhase);
+    const lump = 1 + 0.12 * Math.sin(d * s.lumpFreq + s.lumpPhase);
     const hw = (s.baseW * tip * tail * lump) / 2;
 
     const a = s.pts[Math.max(0, i - 1)];

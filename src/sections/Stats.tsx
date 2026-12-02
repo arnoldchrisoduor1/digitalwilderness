@@ -57,7 +57,7 @@ export default function Stats() {
         {STATS.map((stat, i) => (
           <motion.div
             key={stat.label}
-            className="border-l border-border pl-5 sm:pl-6"
+            className="relative border-l border-border pl-5 before:absolute before:top-0 before:-left-px before:h-6 before:w-0.5 before:bg-accent sm:pl-6"
             initial={reduce ? { opacity: 1 } : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
@@ -65,7 +65,7 @@ export default function Stats() {
           >
             <dd className="font-serif text-5xl leading-none font-semibold text-foreground sm:text-6xl">
               <StatValue stat={stat} />
-              <span className="text-primary-strong">{stat.suffix}</span>
+              <span className="text-accent">{stat.suffix}</span>
             </dd>
             <dt className="mt-3 font-mono text-xs tracking-widest text-muted-foreground uppercase">
               {stat.label}

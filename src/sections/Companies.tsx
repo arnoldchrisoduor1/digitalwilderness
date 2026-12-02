@@ -67,6 +67,7 @@ export default function Companies() {
 
   return (
     <section
+      id="work"
       aria-labelledby="companies-heading"
       className="border-t border-border px-6 py-24 sm:px-10 lg:px-16"
     >
@@ -81,7 +82,7 @@ export default function Companies() {
             viewport={viewport}
           >
             <p className="mb-6 flex items-center gap-4 text-sm font-semibold tracking-[0.18em] text-primary-strong uppercase">
-              <span aria-hidden="true" className="h-px w-10 bg-primary" />
+              <span aria-hidden="true" className="h-px w-10 bg-accent" />
               Selected clients
             </p>
 
@@ -128,7 +129,13 @@ export default function Companies() {
                     className="absolute inset-0 -z-10 origin-left scale-x-0 bg-border/30 transition-transform duration-300 group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"
                   />
 
-                  <span className="pt-2 font-mono text-xs tracking-widest text-muted-foreground transition-colors duration-300 group-hover:text-primary-strong group-focus-visible:text-primary-strong">
+                  {/* tangerine tick on hover */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-7 left-0 h-6 w-0.5 origin-top scale-y-0 bg-accent transition-transform duration-300 group-hover:scale-y-100 group-focus-visible:scale-y-100 motion-reduce:transition-none"
+                  />
+
+                  <span className="pt-2 font-mono text-xs tracking-widest text-muted-foreground transition-colors duration-300 group-hover:text-accent group-focus-visible:text-accent">
                     {String(i + 1).padStart(2, "0")}
                   </span>
 
@@ -149,7 +156,7 @@ export default function Companies() {
                       <ArrowUpRight
                         aria-hidden="true"
                         strokeWidth={1.75}
-                        className="h-5 w-5 text-primary-strong transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+                        className="h-5 w-5 text-accent transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
                       />
                     )}
                   </span>

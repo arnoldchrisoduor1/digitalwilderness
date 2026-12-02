@@ -5,6 +5,7 @@
   --foreground: #064e3b;
   --primary: #059669;
   --primary-strong: #047857;
+  --accent: #f28500; /* tangerine */
   --on-primary: #000000;
   --header-h: 4.5rem;
   --secondary: #10b981;
@@ -22,6 +23,7 @@
   --foreground: #d1fae5;
   --primary: #34d399;
   --primary-strong: #6ee7b7;
+  --accent: #f28500; /* tangerine */
   --on-primary: #022c22;
   --secondary: #10b981;
   --muted-foreground: #9cc2b1;
@@ -37,6 +39,7 @@
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-primary-strong: var(--primary-strong);
+  --color-accent: var(--accent);
   --color-on-primary: var(--on-primary);
   --color-secondary: var(--secondary);
   --color-muted-foreground: var(--muted-foreground);
@@ -78,6 +81,27 @@
   }
   8% {
     transform: scale(1.45);
+  }
+}
+
+/* Theme toggle icon: a quick wiggle, then rest for the rest of the cycle. */
+@keyframes icon-wiggle {
+  0%,
+  14%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  3% {
+    transform: rotate(-16deg) scale(1.1);
+  }
+  6% {
+    transform: rotate(14deg) scale(1.1);
+  }
+  9% {
+    transform: rotate(-9deg) scale(1.05);
+  }
+  12% {
+    transform: rotate(5deg);
   }
 }
 
@@ -126,6 +150,17 @@
   :root {
     --header-h: 6.875rem;
   }
+}
+
+/* Anchor links glide, and land below the sticky header. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+section[id] {
+  scroll-margin-top: 4.5rem;
 }
 
 body {

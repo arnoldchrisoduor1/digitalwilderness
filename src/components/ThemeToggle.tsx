@@ -55,10 +55,19 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       className={`flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl text-foreground transition-colors duration-200 hover:bg-border/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${className}`}
     >
+      {/* Keyed so the wiggle cycle restarts after each theme change */}
       {isDark ? (
-        <Sun className="h-5 w-5" aria-hidden="true" />
+        <Sun
+          key="sun"
+          className="h-5 w-5 motion-safe:animate-[icon-wiggle_6s_ease-in-out_infinite]"
+          aria-hidden="true"
+        />
       ) : (
-        <Moon className="h-5 w-5" aria-hidden="true" />
+        <Moon
+          key="moon"
+          className="h-5 w-5 motion-safe:animate-[icon-wiggle_6s_ease-in-out_infinite]"
+          aria-hidden="true"
+        />
       )}
     </button>
   );

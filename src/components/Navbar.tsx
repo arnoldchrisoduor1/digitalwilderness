@@ -56,6 +56,7 @@ export default function Navbar() {
   const [prevPathname, setPrevPathname] = useState(pathname);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -109,8 +110,43 @@ export default function Navbar() {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  const isActive = (href: string, children?: { href: string }[]) =>
-    pathname === href || !!children?.some((c) => pathname === c.href);
+  // Home while already on the home page: glide to the very top
+  const onHomeClick = (e: React.MouseEvent, href: string) => {
+    if (href !== "/" || pathname !== "/") return;
+    e.preventDefault();
+    if (window.location.hash) history.pushState(null, "", "/");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    setOpen(false);
+  };
+
+  // Scroll-spy: which in-page section (from the nav's "/#id" links) we have scrolled past
+  useEffect(() => {
+    if (pathname !== "/") return;
+    const ids = navItems.flatMap((item) =>
+      item.href.startsWith("/#") ? [item.href.slice(2)] : []
+    );
+    const onScroll = () => {
+      let current: string | null = null;
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.35) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [pathname]);
+
+  const isActive = (href: string, children?: { href: string }[]) => {
+    if (href.startsWith("/#")) {
+      return pathname === "/" && activeSection === href.slice(2);
+    }
+    if (href === "/") return pathname === "/" && !activeSection;
+    return pathname === href || !!children?.some((c) => pathname === c.href);
+  };
 
   return (
     <header
@@ -192,7 +228,8 @@ export default function Navbar() {
                   <div className="flex items-center">
                     <Link
                       href={item.href}
-                      aria-current={pathname === item.href ? "page" : undefined}
+                      onClick={(e) => onHomeClick(e, item.href)}
+                      aria-current={active ? "page" : undefined}
                       className={`group relative py-2 text-base font-semibold transition-colors duration-200 hover:text-primary-strong ${
                         active ? "text-primary-strong" : "text-foreground"
                       } ${focusRing}`}
@@ -320,7 +357,11 @@ export default function Navbar() {
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    aria-current={pathname === item.href ? "page" : undefined}
+                    onClick={(e) => {
+                      setOpen(false);
+                      onHomeClick(e, item.href);
+                    }}
+                    aria-current={isActive(item.href, item.children) ? "page" : undefined}
                     className={`flex min-h-11 cursor-pointer items-center text-base font-semibold ${
                       isActive(item.href, item.children)
                         ? "text-primary-strong"

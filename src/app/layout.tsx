@@ -1,21 +1,10 @@
 import type { Metadata } from "next";
-import { Lora, Raleway } from "next/font/google";
+import Footer from "@/components/Footer";
 import GooFilter from "@/components/GooFilter";
 import Navbar from "@/components/Navbar";
+import { lora, raleway } from "@/lib/fonts";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
-
-const lora = Lora({
-  variable: "--font-lora",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const raleway = Raleway({
-  variable: "--font-raleway",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "Digital Wilderness",
@@ -36,6 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Navbar />
         <GooFilter />
         {children}
+        <Footer />
       </body>
     </html>
   );

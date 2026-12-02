@@ -22,7 +22,8 @@ export const navItems: NavItem[] = [
       { label: "Team", href: "/team" },
     ],
   },
-  { label: "Work", href: "/work" },
-  { label: "Journal", href: "/journal" },
-  { label: "Contact", href: "/contact" },
+  // These scroll to sections on the home page until their own pages exist.
+  { label: "Work", href: "/#work" },
+  { label: "Journal", href: "/#journal" },
+  { label: "Contact", href: "/#contact" },
 ];

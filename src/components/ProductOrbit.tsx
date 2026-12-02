@@ -246,22 +246,12 @@ export default function ProductOrbit() {
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-10"
+            style={{ filter: "url(#goo)" }}
           >
-            {/* Tendrils: own light filter, heavy goo would erase thin strands */}
-            <div
-              className="absolute inset-0"
-              style={{ filter: "url(#goo-fine)" }}
-            >
-              <canvas
-                ref={canvasRef}
-                className="absolute inset-0 h-full w-full"
-              />
-            </div>
-            {/* Body + drips: heavy goo merges blobs */}
-            <div
-              className="absolute inset-0"
-              style={{ filter: "url(#goo)" }}
-            >
+            <canvas
+              ref={canvasRef}
+              className="absolute inset-0 h-full w-full"
+            />
             <div
               data-main
               className="absolute rounded-full bg-foreground"
@@ -275,7 +265,6 @@ export default function ProductOrbit() {
                 style={blobStyle(size, POS[0])}
               />
             ))}
-            </div>
           </div>
         )}
 

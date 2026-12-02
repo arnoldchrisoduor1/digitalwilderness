@@ -258,11 +258,51 @@ export default function WhyPartner() {
         )}
       </div>
 
-      <div className="mx-auto grid w-full max-w-6xl gap-12 lg:grid-cols-12 lg:gap-16">
+      <div className="relative mx-auto grid w-full max-w-6xl gap-12 lg:grid-cols-12 lg:gap-8">
+        {/* Connecting lines (desktop, motion only) */}
+        {!reduce && (
+          <svg
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 hidden h-full w-full sm:block"
+            preserveAspectRatio="none"
+            viewBox="0 0 100 100"
+          >
+            <motion.path
+              d="M 12 12 L 88 88 M 88 12 L 12 88"
+              fill="none"
+              stroke="var(--color-primary)"
+              strokeOpacity="0.35"
+              strokeWidth="1"
+              strokeDasharray="2 3"
+              vectorEffect="non-scaling-stroke"
+              initial={{ pathLength: 0 }}
+              whileInView={{ pathLength: 1 }}
+              viewport={viewport}
+              transition={{ duration: 1.6, ease: EASE, delay: 0.5 }}
+            />
+            <motion.circle
+              r="0.9"
+              fill="var(--color-primary)"
+              initial={{ cx: 50, cy: 50, opacity: 0 }}
+              animate={{
+                cx: [50, 88, 50, 12],
+                cy: [50, 88, 50, 12],
+                opacity: [0, 1, 1, 0],
+              }}
+              transition={{
+                duration: 6,
+                repeat: Infinity,
+                ease: "linear",
+                delay: 2,
+              }}
+            />
+          </svg>
+        )}
+
         {/* Heading */}
-        <div className="order-1 lg:order-2 lg:col-span-5">
+        <div className="order-1 flex lg:order-2 lg:col-span-4">
           <motion.div
-            className="lg:sticky lg:top-[calc(var(--header-h)+2rem)]"
+            className="flex flex-1 flex-col items-center justify-center text-center"
             variants={reveal}
             initial="hidden"
             whileInView="show"
@@ -271,13 +311,14 @@ export default function WhyPartner() {
             <p className="mb-6 flex items-center gap-4 text-sm font-semibold tracking-[0.18em] text-primary-strong uppercase">
               <motion.span
                 aria-hidden="true"
-                className="h-px bg-primary"
+                className="h-px bg-accent"
                 initial={{ width: reduce ? 40 : 0 }}
                 whileInView={{ width: 40 }}
                 viewport={viewport}
                 transition={{ duration: 0.8, ease: EASE, delay: 0.2 }}
               />
               The Digital Wilderness difference
+              <span aria-hidden="true" className="h-px w-10 bg-accent" />
             </p>
 
             <motion.h2
@@ -321,68 +362,57 @@ export default function WhyPartner() {
           </motion.div>
         </div>
 
-        {/* Reasons */}
-        <div className="relative order-2 lg:order-1 lg:col-span-7">
-          {/* Connecting lines (desktop, motion only) */}
-          {!reduce && (
-            <svg
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 hidden h-full w-full sm:block"
-              preserveAspectRatio="none"
-              viewBox="0 0 100 100"
-            >
-              <motion.path
-                id="wp-line-h"
-                d="M 50 0 L 50 100 M 0 50 L 100 50"
-                fill="none"
-                stroke="var(--color-primary)"
-                strokeOpacity="0.35"
-                strokeWidth="1"
-                strokeDasharray="2 3"
-                vectorEffect="non-scaling-stroke"
-                initial={{ pathLength: 0 }}
-                whileInView={{ pathLength: 1 }}
-                viewport={viewport}
-                transition={{ duration: 1.6, ease: EASE, delay: 0.5 }}
-              />
-              <motion.circle
-                r="0.9"
-                fill="var(--color-primary)"
-                initial={{ cx: 0, cy: 50, opacity: 0 }}
-                animate={{
-                  cx: [0, 50, 50, 100],
-                  cy: [50, 50, 100, 100],
-                  opacity: [0, 1, 1, 0],
-                }}
-                transition={{
-                  duration: 6,
-                  repeat: Infinity,
-                  ease: "linear",
-                  delay: 2,
-                }}
-              />
-            </svg>
-          )}
+        {/* Left corners */}
+        <motion.ul
+          variants={list}
+          initial="hidden"
+          whileInView="show"
+          viewport={viewport}
+          className="order-2 grid gap-6 lg:order-1 lg:col-span-4 lg:h-full lg:grid-rows-2 lg:py-6 lg:pr-4"
+        >
+          <ReasonCard
+            key={REASONS[0].title}
+            reason={REASONS[0]}
+            index={0}
+            variants={reveal}
+            reduce={reduce}
+            fine={fine}
+          />
+          <ReasonCard
+            key={REASONS[3].title}
+            reason={REASONS[3]}
+            index={3}
+            variants={reveal}
+            reduce={reduce}
+            fine={fine}
+          />
+        </motion.ul>
 
-          <motion.ul
-            variants={list}
-            initial="hidden"
-            whileInView="show"
-            viewport={viewport}
-            className="relative grid gap-6 sm:grid-cols-2 sm:gap-8"
-          >
-            {REASONS.map((reason, i) => (
-              <ReasonCard
-                key={reason.title}
-                reason={reason}
-                index={i}
-                variants={reveal}
-                reduce={reduce}
-                fine={fine}
-              />
-            ))}
-          </motion.ul>
-        </div>
+        {/* Right corners */}
+        <motion.ul
+          variants={list}
+          initial="hidden"
+          whileInView="show"
+          viewport={viewport}
+          className="order-3 grid gap-6 lg:col-span-4 lg:h-full lg:grid-rows-2 lg:py-6 lg:pl-4"
+        >
+          <ReasonCard
+            key={REASONS[1].title}
+            reason={REASONS[1]}
+            index={1}
+            variants={reveal}
+            reduce={reduce}
+            fine={fine}
+          />
+          <ReasonCard
+            key={REASONS[2].title}
+            reason={REASONS[2]}
+            index={2}
+            variants={reveal}
+            reduce={reduce}
+            fine={fine}
+          />
+        </motion.ul>
       </div>
     </section>
   );

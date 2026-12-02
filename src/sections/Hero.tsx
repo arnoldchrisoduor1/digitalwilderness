@@ -18,7 +18,7 @@ export default function Hero() {
           <p
             className="mb-6 flex items-center gap-4 text-sm font-semibold tracking-[0.18em] text-primary-strong uppercase motion-safe:animate-[fade-up_600ms_ease-out_both]"
           >
-            <span aria-hidden="true" className="h-px w-10 bg-primary" />
+            <span aria-hidden="true" className="h-px w-10 bg-accent" />
             Digital Wilderness
           </p>
 
@@ -30,7 +30,7 @@ export default function Hero() {
             Software that{" "}
             <GrowLetters
               text="Grows"
-              className="font-sans text-primary-strong"
+              className="font-sans text-accent"
             />{" "}
             with
             you.
