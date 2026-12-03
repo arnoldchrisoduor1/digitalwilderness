@@ -1,36 +1,41 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ecfdf5;
-  --foreground: #064e3b;
-  --primary: #059669;
-  --primary-strong: #047857;
+  --background: #ecf5fd;
+  --foreground: #061f4e;
+  --primary: #053e96;
+  --primary-strong: #042f78;
   --accent: #f28500; /* tangerine */
   --on-primary: #000000;
+  /* Filled buttons: lighter than --primary so they are not heavy in light mode */
+  --button: #4a96ea;
+  --on-button: #03122e;
   --header-h: 4.5rem;
-  --secondary: #10b981;
+  --secondary: #1056b9;
   --muted-foreground: #475569;
-  --border: #a7f3d0;
-  --ring: #059669;
-  --strip: #064e3b;
-  --strip-foreground: #ecfdf5;
+  --border: #a7d0f3;
+  --ring: #053e96;
+  --strip: #061f4e;
+  --strip-foreground: #ecf5fd;
   color-scheme: light;
 }
 
-/* Dark: deep green. Background matches the venom goo colour in symbiote.ts */
+/* Dark: deep blue. Background matches the venom goo colour in symbiote.ts */
 .dark {
-  --background: #03140e;
-  --foreground: #d1fae5;
-  --primary: #34d399;
-  --primary-strong: #6ee7b7;
+  --background: #030a14;
+  --foreground: #d1e9fa;
+  --primary: #347bd3;
+  --primary-strong: #6ea8e7;
   --accent: #f28500; /* tangerine */
-  --on-primary: #022c22;
-  --secondary: #10b981;
-  --muted-foreground: #9cc2b1;
-  --border: #134e3a;
-  --ring: #6ee7b7;
-  --strip: #0a2e22;
-  --strip-foreground: #d1fae5;
+  --on-primary: #020f2c;
+  --button: #347bd3;
+  --on-button: #020f2c;
+  --secondary: #1056b9;
+  --muted-foreground: #9cb0c2;
+  --border: #132c4e;
+  --ring: #6ea8e7;
+  --strip: #0a192e;
+  --strip-foreground: #d1e9fa;
   color-scheme: dark;
 }
 
@@ -41,6 +46,8 @@
   --color-primary-strong: var(--primary-strong);
   --color-accent: var(--accent);
   --color-on-primary: var(--on-primary);
+  --color-button: var(--button);
+  --color-on-button: var(--on-button);
   --color-secondary: var(--secondary);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);

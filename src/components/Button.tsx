@@ -62,15 +62,17 @@ export default function Button({
   const reduce = useReducedMotion();
   const [active, setActive] = useState(false);
 
-  const base =
-    variant === "primary"
-      ? "bg-primary text-on-primary"
-      : "border border-border text-foreground";
-  const tone = active ? "text-background" : "";
+  // On hover the foreground-coloured goo fills the button, so the label flips to
+  // the background colour. Pick one text colour per state: two competing text-*
+  // utilities are resolved by stylesheet order, not class order.
+  const resting = variant === "primary" ? "text-on-button" : "text-foreground";
+  const base = `${
+    variant === "primary" ? "bg-button" : "border border-border"
+  } ${active ? "text-background" : resting}`;
 
   const shared = {
     ...rest,
-    className: `relative isolate inline-flex min-h-11 cursor-pointer items-center justify-center gap-2.5 rounded-2xl px-6 py-3 text-base font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${base} ${tone} ${className}`,
+    className: `relative isolate inline-flex min-h-11 cursor-pointer items-center justify-center gap-2.5 rounded-2xl px-6 py-3 text-base font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${base} ${className}`,
     onPointerEnter: () => setActive(true),
     onPointerLeave: () => setActive(false),
     onFocus: (e: FocusEvent<HTMLElement>) => {

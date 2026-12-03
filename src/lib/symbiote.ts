@@ -35,17 +35,17 @@ export const DEFAULT_CONFIG: SymbioteConfig = {
   edgeRoughness: 1,
   trail: 0.3,
   palette: {
-    // going TO dark -> deep green goo (matches the dark --background)
+    // going TO dark -> deep blue goo (matches the dark --background)
     dark: {
-      color: "#03140e",
-      sheen: "rgba(110,231,183,0.18)",
-      rim: "rgba(110,231,183,0.14)",
+      color: "#030a14",
+      sheen: "rgba(110,168,231,0.18)",
+      rim: "rgba(110,168,231,0.14)",
     },
-    // going TO light -> mint goo (matches the light --background)
+    // going TO light -> pale blue goo (matches the light --background)
     light: {
-      color: "#ecfdf5",
-      sheen: "rgba(6,78,59,0.10)",
-      rim: "rgba(6,78,59,0.18)",
+      color: "#ecf5fd",
+      sheen: "rgba(6,31,78,0.10)",
+      rim: "rgba(6,31,78,0.18)",
     },
   },
 };
